@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nopen-admin/son-satir-content/blob/main/schema/map_code.schema.json",
+  "title": "Son Satır weekly manifest v1 (draft)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "week_code",
+    "starts_at_utc",
+    "ends_at_utc",
+    "min_version_code",
+    "key_id",
+    "maps"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "week_code": {
+      "type": "string",
+      "pattern": "^[0-9]{8}$"
+    },
+    "starts_at_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T07:00:00Z$",
+      "format": "date-time"
+    },
+    "ends_at_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T07:00:00Z$",
+      "format": "date-time"
+    },
+    "min_version_code": {
+      "type": "integer",
+      "minimum": 47,
+      "maximum": 2147483647
+    },
+    "key_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,32}$"
+    },
+    "maps": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "map_code",
+            "difficulty",
+            "file",
+            "sha256",
+            "bytes"
+          ],
+          "properties": {
+            "map_code": {
+              "type": "string",
+              "pattern": "^[0-9]{8}01$"
+            },
+            "difficulty": {
+              "const": "easy"
+            },
+            "file": {
+              "const": "maps/easy.json"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 262144
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "map_code",
+            "difficulty",
+            "file",
+            "sha256",
+            "bytes"
+          ],
+          "properties": {
+            "map_code": {
+              "type": "string",
+              "pattern": "^[0-9]{8}02$"
+            },
+            "difficulty": {
+              "const": "medium"
+            },
+            "file": {
+              "const": "maps/medium.json"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 262144
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "map_code",
+            "difficulty",
+            "file",
+            "sha256",
+            "bytes"
+          ],
+          "properties": {
+            "map_code": {
+              "type": "string",
+              "pattern": "^[0-9]{8}03$"
+            },
+            "difficulty": {
+              "const": "hard"
+            },
+            "file": {
+              "const": "maps/hard.json"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 262144
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "map_code",
+            "difficulty",
+            "file",
+            "sha256",
+            "bytes"
+          ],
+          "properties": {
+            "map_code": {
+              "type": "string",
+              "pattern": "^[0-9]{8}04$"
+            },
+            "difficulty": {
+              "const": "very_hard"
+            },
+            "file": {
+              "const": "maps/very_hard.json"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 262144
+            }
+          }
+        }
+      ],
+      "items": false
+    }
+  }
+}

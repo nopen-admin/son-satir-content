@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "week_code": "20270103",
+  "starts_at_utc": "2027-01-03T07:00:00Z",
+  "ends_at_utc": "2027-01-10T07:00:00Z",
+  "min_version_code": 47,
+  "key_id": "example_not_trusted",
+  "maps": [
+    {
+      "map_code": "2027010301",
+      "difficulty": "easy",
+      "file": "maps/easy.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bytes": 1
+    },
+    {
+      "map_code": "2027010302",
+      "difficulty": "medium",
+      "file": "maps/medium.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bytes": 1
+    },
+    {
+      "map_code": "2027010303",
+      "difficulty": "hard",
+      "file": "maps/hard.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bytes": 1
+    },
+    {
+      "map_code": "2027010304",
+      "difficulty": "very_hard",
+      "file": "maps/very_hard.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bytes": 1
+    }
+  ]
+}
